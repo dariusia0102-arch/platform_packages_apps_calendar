@@ -20,6 +20,8 @@ jobs:
               with open(path, "r") as f:
                   xml = f.read()
               xml = xml.replace("@*android:", "@android:")
+              xml = xml.replace("Widget.QuickContactBadgeSmall.WindowSmall", "Widget.QuickContactBadge.WindowSmall")
+              xml = xml.replace("@android:drawable/title_bar_shadow", "@android:drawable/divider_horizontal_dark")
               xml = re.sub(r"\s*android:sharedUserId=\"[^\"]+\"", "", xml)
               with open(path, "w") as f:
                   f.write(xml)
