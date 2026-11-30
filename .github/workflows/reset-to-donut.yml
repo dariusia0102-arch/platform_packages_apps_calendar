@@ -1,0 +1,17 @@
+name: Switch Fork to Android 1.6 Donut
+on: [workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          DONUT_COMMIT=$(git log --until="2009-10-01" --format="%H" -n 1)
+          git reset --hard "$DONUT_COMMIT"
+          git push --force origin main
